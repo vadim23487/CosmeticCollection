@@ -1,0 +1,58 @@
+package com.example.cosmeticcollection.ui
+
+import android.os.Bundle
+import android.view.*
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.cosmeticcollection.CosmeticApplication
+import com.example.cosmeticcollection.R
+import com.example.cosmeticcollection.databinding.FragmentCollectionBinding
+import com.example.cosmeticcollection.viewmodel.CollectionViewModel
+import com.example.cosmeticcollection.viewmodel.CollectionViewModelFactory
+
+class CollectionFragment : Fragment() {
+
+    private var _binding: FragmentCollectionBinding? = null
+    private val binding get() = _binding!!
+
+    private val viewModel: CollectionViewModel by viewModels {
+        CollectionViewModelFactory((requireActivity().application as CosmeticApplication).repository)
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentCollectionBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val adapter = CosmeticAdapter(
+            onItemClicked = { itemId ->
+                val action = CollectionFragmentDirections.actionCollectionFragmentToEditItemFragment(itemId)
+                findNavController().navigate(action)
+            },
+            onFavoriteClicked = { item ->
+                viewModel.toggleFavorite(item)
+            }
+        )
+
+        binding.recyclerView.adapter = adapter
+        binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
+
+        viewModel.collection.observe(viewLifecycleOwner) {
+            adapter.submitList(it)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

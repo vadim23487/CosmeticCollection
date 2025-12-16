@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/collectionFragment"
+        android:icon="@drawable/ic_home"
+        android:title="Главная" />
+
+    <item
+        android:id="@+id/addItemFragment"
+        android:icon="@drawable/ic_add_white_24dp"
+        android:title="Добавить" />
+
+    <item
+        android:id="@+id/favoritesFragment"
+        android:icon="@drawable/ic_fav_main"
+        android:title="Избранное" />
+
+</menu>
